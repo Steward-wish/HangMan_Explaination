@@ -1,24 +1,23 @@
 package HangMan_explaination;
-
 import java.util.ArrayList;
 
-//Handles the rules and state of the Hangman game.
+// Purpose: Core Hangman game logic. Tracks word, guesses, and win/loss state.
+// Connects to: <GameUI for display>, <HangmanBasic for control.>
 public class GameLogic {
-    private static final int MAX_INCORRECT_GUESSES = 6;
-    private final String hiddenWord;          // the word to guess
-    private String displayWord;               // underscores + revealed letters
-    private final ArrayList<Character> guessedLetters; // track guesses
-    private int incorrectGuesses;             // count wrong guesses
+    private static final int MAX_INCORRECT_GUESSES = 6;         // max wrong attempts
+    private final String hiddenWord;                            // word to guess
+    private String displayWord;                                 // underscores + revealed letters
+    private final ArrayList<Character> guessedLetters;          // track guesses
+    private int incorrectGuesses;                               // count wrong guesses
 
-    public GameLogic(String word) {
+    public GameLogic(String word) {                             // initialize game state
         this.hiddenWord = word;
-        this.displayWord = "_".repeat(word.length()); // start with underscores
+        this.displayWord = "_".repeat(word.length());
         this.guessedLetters = new ArrayList<>();
         this.incorrectGuesses = 0;
     }
-//     Process a guessed letter.
-//     Returns true if correct, false if incorrect.
 
+    // Purpose: Process guessed letter, reveal if correct, count if wrong.
     public boolean guessLetter(char guess) {
         // Prevent duplicate guesses
         if (guessedLetters.contains(guess)) {
@@ -46,35 +45,18 @@ public class GameLogic {
         return correct;
     }
 
-    public String getDisplayWord() {
-        return displayWord;
-    }
+    public String getDisplayWord() { return displayWord; }
+    public String getHiddenWord() { return hiddenWord; }
 
-    public String getHiddenWord() {
-        return hiddenWord;
-    }
+    // Purpose: Returns all guessed letters for tracking and display.
+    public ArrayList<Character> getGuessedLetters() { return guessedLetters; }
 
-    public ArrayList<Character> getGuessedLetters() {
-        return guessedLetters;
-    }
+    public int getIncorrectGuesses() { return incorrectGuesses; }
+    public int getMaxIncorrectGuesses() { return MAX_INCORRECT_GUESSES; }
 
-    public int getIncorrectGuesses() {
-        return incorrectGuesses;
-    }
+    public boolean isGameOver() { return isWon() || isLost(); }
+    public boolean isWon() { return displayWord.equals(hiddenWord); }
 
-    public int getMaxIncorrectGuesses() {
-        return MAX_INCORRECT_GUESSES;
-    }
-
-    public boolean isGameOver() {
-        return isWon() || isLost();
-    }
-
-    public boolean isWon() {
-        return displayWord.equals(hiddenWord);
-    }
-
-    public boolean isLost() {
-        return incorrectGuesses >= MAX_INCORRECT_GUESSES;
-    }
+    // Purpose: Checks if player lost by exceeding max incorrect guesses.
+    public boolean isLost() { return incorrectGuesses >= MAX_INCORRECT_GUESSES; }
 }
