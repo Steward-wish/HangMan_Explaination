@@ -13,16 +13,11 @@ public class HangmanBasic {
         ui.displayWelcome(); // show welcome
 
         // Purpose: Main game loop controlling play until game ends.
-        boolean conditon = true;
-        while (conditon) {
-            if (game.isGameOver()) {
-                conditon = false; // stop when finished
-            } else {
-                ui.displayGameState(game); // show state
-                char guess = ui.getGuessFromUser(); // get input
-                game.guessLetter(Character.toUpperCase(guess)); // process guess
-            }
+        while (!game.isGameOver()) {
+            ui.displayGameState(game); // show current state
+            char guess = ui.getGuessFromUser(); // get user input
+            game.guessLetter(Character.toUpperCase(guess));
+        }
             ui.displayResult(game); // show final result
         }
     }
-}
